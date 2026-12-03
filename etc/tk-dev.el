@@ -570,9 +570,9 @@ configuration for GNU Global."
   :config
   ;; Don't include XHTML DTD for generated HTML, as it affects CSS
   ;; styles
-  (advice-add #'markdown-output-standalone-p
-              :override
-              (lambda () t))
+  (define-advice markdown-output-standalone-p
+      (:override () tk-dev/never-standalone-xhtml-document)
+    t)
 
   (unbind-key "C-c C-o" markdown-mode-map)
   (unbind-key "C-c C-p" markdown-mode-map)

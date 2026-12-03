@@ -31,9 +31,9 @@
 ;; 3. Call the `package-list-packages' command
 ;;
 ;; 4. Get error in `custom-save-variables': (wrong-type-argument listp t)
-(advice-add #'display-startup-echo-area-message
-            :override
-            (lambda () t))
+(define-advice display-startup-echo-area-message
+    (:override () tk-looks/inhibit)
+  t)
 
 ;; Set no content in the `*scratch*' buffer
 (setq-default initial-scratch-message "")
