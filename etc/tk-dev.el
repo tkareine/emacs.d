@@ -261,6 +261,30 @@ configuration for GNU Global."
                '((js-ts-mode tsx-ts-mode typescript-ts-mode)
                  . ("tsc" "--lsp" "--stdio")))
 
+  ;; Skip file watchers registered for directories outside the project
+  ;; root.
+  ;;
+  ;; LSP servers register watchers with
+  ;; `workspace/didChangeWatchedFiles'. For each watcher base directory,
+  ;; Eglot calls `eglot--watch-globs' (SERVER ID GLOBS DIR IN-ROOT),
+  ;; which walks DIR synchronously to set up watching.
+  ;;
+  ;; TypeScript v7's builtin LSP server (`tsc --lsp --stdio') can
+  ;; register a watcher with base URI `file:///users' (the whole home
+  ;; directory on macOS). Walking that freezes Emacs, and
+  ;; `eglot-watch-files-outside-project-root' being nil does not prevent
+  ;; the walk.
+  ;;
+  ;; IN-ROOT is non-nil when DIR is inside the project root. Call the
+  ;; original function only in that case; otherwise do nothing.
+  ;;
+  ;; Recheck `eglot--watch-globs' when updating Emacs (the function is
+  ;; private).
+  (define-advice eglot--watch-globs
+      (:around (orig server id globs dir in-root &rest args) tk-dev/skip-watch-when-outside-project)
+    (when in-root
+      (apply orig server id globs dir in-root args)))
+
   :custom
   (eglot-connect-timeout 10 "Seconds before timing out LSP connection attempts")
   (eglot-watch-files-outside-project-root nil "Disallow watching files outside project root")
