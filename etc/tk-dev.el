@@ -263,6 +263,7 @@ configuration for GNU Global."
 
   :custom
   (eglot-connect-timeout 10 "Seconds before timing out LSP connection attempts")
+  (eglot-watch-files-outside-project-root nil "Disallow watching files outside project root")
 
   :bind
   (:map eglot-mode-map
