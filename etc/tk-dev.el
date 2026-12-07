@@ -603,6 +603,7 @@ configuration for GNU Global."
   (
    ("/\\.aws/config\\'"      . conf-unix-mode)
    ("/\\.aws/credentials\\'" . conf-unix-mode)
+   ("/\\.env\\'"             . conf-unix-mode)
    ("/\\.gitmodules\\'"      . conf-unix-mode)
    ("/\\.s3cfg\\'"           . conf-unix-mode)
    ))
